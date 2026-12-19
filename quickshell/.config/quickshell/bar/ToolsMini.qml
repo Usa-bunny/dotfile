@@ -7,8 +7,20 @@ RowLayout {
     signal openClipboard()
     signal openNotes()
     signal openDiag()
+    signal openWallpaper()
 
     spacing: 10
+
+    Text {
+        text: "󰸉"
+        color: Theme.textMuted
+        font { family: Theme.fontFamily; pixelSize: 14 }
+        MouseArea {
+            anchors.fill: parent
+            cursorShape: Qt.PointingHandCursor
+            onClicked: toolsRoot.openWallpaper()
+        }
+    }
 
     Text {
         text: "󰍛"

@@ -12,6 +12,7 @@ ShellRoot {
     ClipboardPopup { id: clipboardPopup }
     NotesPopup { id: notesPopup }
     SystemDiag { id: systemDiag }
+    WallpaperPopup { id: wallpaperPopup }
 
     function closeAllExcept(except) {
         if (except !== "control") controlCenter.open = false
@@ -20,6 +21,7 @@ ShellRoot {
         if (except !== "clipboard") clipboardPopup.open = false
         if (except !== "notes") notesPopup.open = false
         if (except !== "diag") systemDiag.open = false
+        if (except !== "wallpaper") wallpaperPopup.open = false
     }
 
     PanelWindow {
@@ -83,6 +85,10 @@ ShellRoot {
                 onOpenDiag: {
                     closeAllExcept("diag")
                     systemDiag.open = !systemDiag.open
+                }
+                onOpenWallpaper: {
+                    closeAllExcept("wallpaper")
+                    wallpaperPopup.open = !wallpaperPopup.open
                 }
             }
 

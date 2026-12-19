@@ -1,0 +1,9 @@
+[SddmGreeterTheme]
+Name=Usagi Mono
+Description=Minimalist monochrome theme matching hyprlock and Quickshell
+Author=Usagi
+Version=1.0
+MainScript=Main.qml
+ConfigFile=theme.conf
+Theme-API=2.0
+QtVersion=6

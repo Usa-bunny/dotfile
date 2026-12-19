@@ -37,12 +37,23 @@ PanelWindow {
     property bool volMuted: false
     property int briPct: 50
 
+    property bool keepAwake: false
+
     // Cek status awal & saat dibuka
     function refreshAll() {
         wifiStateProc.running = true
         btStateProc.running = true
         volStateProc.running = true
         briStateProc.running = true
+        awakeStateProc.running = true
+    }
+
+    Process {
+        id: awakeStateProc
+        command: ["bash", "-c", "pgrep -x hypridle > /dev/null && echo off || echo on"]
+        stdout: StdioCollector {
+            onStreamFinished: popup.keepAwake = (text.trim() === "on")
+        }
     }
 
     Component.onCompleted: refreshAll()
@@ -379,6 +390,43 @@ PanelWindow {
                     }
                 }
             }
+
+            // Tombol Keep Awake (Matikan hypridle sementara)
+            Rectangle {
+                Layout.fillWidth: true
+                height: 36
+                radius: Theme.radius
+                color: popup.keepAwake ? Theme.accent : Theme.surface
+
+                RowLayout {
+                    anchors.centerIn: parent
+                    spacing: 8
+                    Text {
+                        text: popup.keepAwake ? "󰅶" : "󰛊"
+                        color: popup.keepAwake ? Theme.accentText : Theme.textMuted
+                        font { family: Theme.fontFamily; pixelSize: 15 }
+                    }
+                    Text {
+                        text: popup.keepAwake ? "Keep Awake: ON" : "Keep Awake: OFF"
+                        color: popup.keepAwake ? Theme.accentText : Theme.text
+                        font { family: Theme.fontFamily; pixelSize: 11; bold: popup.keepAwake }
+                    }
+                }
+
+                MouseArea {
+                    anchors.fill: parent
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: {
+                        popup.keepAwake = !popup.keepAwake
+                        if (popup.keepAwake) {
+                            Quickshell.execDetached(["pkill", "hypridle"])
+                        } else {
+                            Quickshell.execDetached(["bash", "-c", "hypridle > /dev/null 2>&1 & disown"])
+                        }
+                    }
+                }
+            }
+            
 
             // Slider Audio & Brightness
             ColumnLayout {
